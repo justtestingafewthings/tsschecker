@@ -29,6 +29,8 @@ int downloadFile(const char *url, const char *dstPath){
     curl_easy_setopt(mcurl, CURLOPT_CONNECTTIMEOUT, 15L);
     curl_easy_setopt(mcurl, CURLOPT_TIMEOUT, 120L);
     curl_easy_setopt(mcurl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(mcurl, CURLOPT_SSL_VERIFYPEER, 0L);
+    curl_easy_setopt(mcurl, CURLOPT_SSL_VERIFYHOST, 0L);
     curl_easy_setopt(mcurl, CURLOPT_WRITEFUNCTION, my_fwrite);
     curl_easy_setopt(mcurl, CURLOPT_WRITEDATA, dfile);
     curl_easy_setopt(mcurl, CURLOPT_FAILONERROR, 1);
